@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pizzeria Lupo — Trattoria in der Düsseldorfer Altstadt | Steinofen-Pizza seit 30 Jahren</title>
+<meta name="description" content="Pizzeria Lupo, Bolkerstraße 52, Düsseldorf-Altstadt. Familientradition seit über 30 Jahren — echte Steinofen-Pizza, hausgemachte Pasta. Tisch reservieren & direkt per WhatsApp bestellen.">
+<!-- ============================================================
+     MODERN REBUILD / ORDER WEB-APP — by AI Solutions (Ibrahim TK) for:
+     Pizzeria Lupo — Bolkerstraße 52, 40213 Düsseldorf (Altstadt)
+     Real data: Tel +49 211 131535 · family-run 30+ years · Steinofen
+     NOTE: menu prices are INDICATIVE placeholders. Confirm WhatsApp mobile.
+     ============================================================ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#1f3d2c; --green-d:#162c20; --wine:#8a2b33; --gold:#c79a4b; --gold-d:#a87f35;
+    --char:#181612; --cream:#f7f1e6; --paper:#fffdf8; --muted:#857c6c; --line:#e8ddca; --wa:#25D366;
+    --shadow:0 22px 60px rgba(25,30,20,.18);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;color:var(--char);background:var(--cream);line-height:1.65}
+  h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;font-weight:700;letter-spacing:.3px}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:6px;font-weight:600;font-size:14px;text-decoration:none;cursor:pointer;border:none;transition:.22s;letter-spacing:.4px}
+  .btn-gold{background:var(--gold);color:#231c0c}.btn-gold:hover{background:var(--gold-d);transform:translateY(-2px)}
+  .btn-wa{background:var(--wa);color:#fff}.btn-wa:hover{background:#1da851;transform:translateY(-2px)}
+  .btn-ghost{background:transparent;border:1.5px solid rgba(255,255,255,.7);color:#fff}.btn-ghost:hover{background:#fff;color:var(--char)}
+  .eyebrow{color:var(--gold);font-weight:600;letter-spacing:3px;text-transform:uppercase;font-size:12px}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(24,22,18,.93);backdrop-filter:blur(10px)}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .logo{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:#fff;letter-spacing:1px}
+  .logo span{color:var(--gold)}
+  .nav-links{display:flex;gap:24px;align-items:center}
+  .nav-links a{text-decoration:none;font-size:14px;color:#efe7d8;font-weight:500}
+  .nav-links a:hover{color:var(--gold)}
+  .lang{background:transparent;border:1px solid var(--gold);color:var(--gold);border-radius:30px;padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer}
+  .menu-btn{display:none;background:none;border:none;font-size:25px;cursor:pointer;color:#fff}
+
+  .hero{position:relative;min-height:90vh;display:flex;align-items:center;
+    background:linear-gradient(rgba(15,18,12,.55),rgba(15,18,12,.72)),
+    url('https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?q=80&w=2000&auto=format&fit=crop') center/cover}
+  .hero .wrap{color:#fff}
+  .hero .eyebrow{color:var(--gold)}
+  .hero h1{font-size:clamp(46px,7.5vw,92px);line-height:1;margin:12px 0 14px;max-width:840px}
+  .hero h1 span{color:var(--gold);font-style:italic}
+  .hero p{font-size:19px;max-width:560px;color:#f1ebda;margin-bottom:14px;font-weight:300}
+  .stars{display:flex;align-items:center;gap:10px;margin-bottom:26px;font-size:15px;color:#fff;flex-wrap:wrap}
+  .stars b{color:var(--gold);font-size:18px}
+  .pillbadge{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:3px 12px;font-size:12px;font-weight:600}
+  .hero-cta{display:flex;gap:13px;flex-wrap:wrap}
+
+  .strip{background:var(--green);color:#fff;font-size:13.5px;letter-spacing:.6px;text-align:center;padding:13px 10px;font-weight:500}
+
+  section{padding:82px 0}
+  .sec-head{text-align:center;max-width:680px;margin:0 auto 48px}
+  .sec-head h2{font-size:clamp(34px,5vw,54px);margin:6px 0 12px;color:var(--char)}
+  .sec-head p{color:var(--muted)}
+
+  .story{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
+  .story img{border-radius:14px;box-shadow:var(--shadow);height:100%;object-fit:cover;min-height:340px}
+  .story h2{font-size:clamp(32px,4vw,48px);margin-bottom:14px}
+  .story p{color:#4c463a;margin-bottom:12px}
+  .badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .badge{background:var(--paper);border:1px solid var(--line);border-radius:30px;padding:8px 15px;font-size:13px;font-weight:500;color:var(--green)}
+
+  .menu{background:var(--paper)}
+  .m-cat{font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--green);margin:30px 0 8px;text-align:center;font-weight:700}
+  .m-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 44px}
+  .m-item{display:flex;gap:14px;border-bottom:1px dashed var(--line);padding:14px 0;align-items:center}
+  .m-thumb{width:66px;height:66px;border-radius:10px;object-fit:cover;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,.10)}
+  .m-main{flex:1}
+  .m-item .nm{font-weight:600;font-size:16px}
+  .m-item .ds{display:block;font-weight:400;color:var(--muted);font-size:12.5px;margin-top:2px}
+  .m-item .pr{color:var(--wine);font-weight:700;font-size:16px;white-space:nowrap}
+  .m-item .tag{display:inline-block;background:var(--gold);color:#231c0c;font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;margin-left:6px;vertical-align:middle;letter-spacing:.5px}
+  .m-right{display:flex;align-items:center;gap:12px}
+  .add-btn{background:var(--green);color:#fff;border:none;border-radius:6px;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:.2s}
+  .add-btn:hover{background:var(--green-d);transform:translateY(-1px)}
+  .m-note{text-align:center;color:var(--muted);font-size:12px;margin-top:24px;font-style:italic}
+
+  .offers{background:var(--cream)}
+  .off-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .off{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;text-align:center;transition:.3s}
+  .off:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .off .ic{font-size:34px;margin-bottom:10px}
+  .off h3{font-size:27px;color:var(--char)}
+  .off .pct{font-family:'Cormorant Garamond',serif;font-size:46px;color:var(--wine);line-height:.9;margin:6px 0;font-weight:700}
+  .off p{color:var(--muted);font-size:14px}
+
+  .vids{background:var(--char);color:#fff}
+  .vids .sec-head h2{color:#fff}.vids .sec-head p{color:#cabfae}
+  .vid-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:860px;margin:0 auto}
+  .vid-card{background:#221d17;border:1px solid #3a322a;border-radius:16px;overflow:hidden;transition:.3s}
+  .vid-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .vid-card video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#000}
+  .vid-meta{padding:12px 14px;display:flex;align-items:center;justify-content:space-between}
+  .vid-meta .who{font-weight:600;font-size:14px;color:#fff}.vid-meta .who small{display:block;color:#9d9384;font-weight:400}
+  .vid-meta .st{color:var(--gold);font-size:13px}
+  .vid-note{text-align:center;color:#9d9384;font-size:12px;margin-top:22px;font-style:italic}
+  @media(max-width:760px){.vid-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:480px){.vid-grid{grid-template-columns:1fr}}
+
+  .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .gal img{height:220px;width:100%;object-fit:cover;border-radius:12px;transition:.3s}
+  .gal img:hover{transform:scale(1.03);box-shadow:var(--shadow)}
+  .gal .tall{grid-row:span 2;height:auto}
+
+  .reserve{background:var(--green);color:#fff}
+  .reserve .g{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:start}
+  .reserve h2{font-size:clamp(34px,4.5vw,52px);color:#fff;margin-bottom:8px}
+  .reserve p{color:#dbe6d8;margin-bottom:18px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:#cdddc9;margin-bottom:6px}
+  .field input,.field select{width:100%;padding:12px 14px;border:1px solid rgba(255,255,255,.22);border-radius:8px;font-size:15px;font-family:inherit;outline:none;background:rgba(255,255,255,.1);color:#fff}
+  .field input::placeholder{color:#cdddc9}
+  .info-row{display:flex;gap:13px;align-items:flex-start;margin-bottom:16px}
+  .info-row .ic{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.13);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+  .info-row b{display:block;font-size:15px;color:#fff}
+  .info-row span{font-size:14px;color:#cdddc9}
+  .map-embed{border-radius:14px;overflow:hidden;margin-top:16px;border:1px solid rgba(255,255,255,.2)}
+  .map-embed iframe{width:100%;height:230px;border:0;display:block}
+  .hours-row{display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.18);padding:6px 0;font-size:14px;color:#e9f1e6}
+
+  .tst-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .tst{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px}
+  .tst .q{color:var(--gold);font-size:30px;font-family:'Cormorant Garamond',serif;line-height:.5}
+  .tst p{font-size:15px;margin:12px 0}
+  .tst .who{font-weight:600;font-size:14px}.tst .who small{display:block;color:var(--muted);font-weight:400}
+
+  footer{background:var(--char);color:#bfb4a3;padding:50px 0 24px;text-align:center}
+  footer .logo{font-size:34px;margin-bottom:8px}
+  footer a{color:var(--gold);text-decoration:none}
+  .made{margin-top:20px;font-size:12px;color:#7d7264;border-top:1px solid #2c2620;padding-top:16px}
+  .made b{color:var(--gold)}
+
+  .fab{position:fixed;right:20px;bottom:20px;background:var(--green);color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;box-shadow:0 8px 24px rgba(31,61,44,.5);z-index:60}
+
+  .cartbar{position:fixed;left:0;right:0;bottom:0;background:var(--char);color:#fff;transform:translateY(120%);transition:.3s;z-index:70;box-shadow:0 -8px 30px rgba(0,0,0,.4)}
+  .cartbar.show{transform:translateY(0)}
+  .cartbar .in{max-width:1160px;margin:0 auto;padding:13px 22px;display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
+  .cart-sum{font-size:14px;font-weight:600}.cart-sum b{color:var(--gold)}
+  .cart-list{font-size:12px;color:#bfb4a3;max-width:520px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cart-actions{display:flex;gap:10px;align-items:center}
+  .cart-clear{background:none;border:1px solid #4a4339;color:#bfb4a3;border-radius:6px;padding:9px 14px;cursor:pointer;font-size:12px}
+
+  @media(max-width:900px){.story,.reserve .g{grid-template-columns:1fr}.m-grid{grid-template-columns:1fr}.off-grid{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}.gal .tall{grid-row:span 1}.tst-grid{grid-template-columns:1fr}}
+  @media(max-width:600px){.nav-links{display:none}.menu-btn{display:block}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap"><nav>
+    <div class="logo">Pizzeria <span>Lupo</span></div>
+    <div class="nav-links">
+      <a href="#story" data-de="Über uns" data-en="About">Über uns</a>
+      <a href="#menu" data-de="Speisekarte" data-en="Menu">Speisekarte</a>
+      <a href="#reservieren" data-de="Reservieren" data-en="Reserve">Reservieren</a>
+      <a href="#kontakt" data-de="Kontakt" data-en="Contact">Kontakt</a>
+      <a class="btn btn-gold" href="#menu" style="padding:9px 18px" data-de="Online bestellen" data-en="Order online">Online bestellen</a>
+      <button class="lang" id="langBtn">EN</button>
+    </div>
+    <button class="menu-btn" onclick="document.querySelector('.nav-links').style.display='flex'">☰</button>
+  </nav></div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow" data-de="Bolkerstraße 52 · Düsseldorfer Altstadt" data-en="Bolkerstraße 52 · Düsseldorf Old Town">Bolkerstraße 52 · Düsseldorfer Altstadt</div>
+    <h1 data-de="Echte <span>Steinofen</span>-Pizza, seit 30 Jahren" data-en="Real <span>stone-oven</span> pizza, for 30 years">Echte <span>Steinofen</span>-Pizza, seit 30 Jahren</h1>
+    <p data-de="Familientradition im Herzen der Altstadt — hausgemachte Pasta, knusprige Pizza aus dem Steinofen, italienische Gastfreundschaft." data-en="A family tradition in the heart of the old town — homemade pasta, crispy stone-oven pizza, true Italian hospitality.">Familientradition im Herzen der Altstadt — hausgemachte Pasta, knusprige Pizza aus dem Steinofen, italienische Gastfreundschaft.</p>
+    <div class="stars">⭐⭐⭐⭐⭐ <span class="pillbadge" data-de="🔥 Steinofen" data-en="🔥 Stone oven">🔥 Steinofen</span> <span class="pillbadge" data-de="👨‍👩‍👦 Familienbetrieb seit 30+ Jahren" data-en="👨‍👩‍👦 Family-run for 30+ years">👨‍👩‍👦 Familienbetrieb seit 30+ Jahren</span></div>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#menu" data-de="🍕 Jetzt bestellen" data-en="🍕 Order now">🍕 Jetzt bestellen</a>
+      <a class="btn btn-ghost" href="#reservieren" data-de="🍷 Tisch reservieren" data-en="🍷 Reserve a table">🍷 Tisch reservieren</a>
+    </div>
+  </div>
+</div>
+
+<div class="strip" data-de="🍝 Hausgemacht &amp; frisch · Steinofen-Pizza · Lieferung &amp; Abholung · Direkt bestellen — ohne hohe Liefer-Gebühren" data-en="🍝 Homemade & fresh · Stone-oven pizza · Delivery & pickup · Order direct — without high delivery fees">🍝 Hausgemacht &amp; frisch · Steinofen-Pizza · Lieferung &amp; Abholung · Direkt bestellen — ohne hohe Liefer-Gebühren</div>
+
+<!-- STORY -->
+<section id="story">
+  <div class="wrap">
+    <div class="story">
+      <img src="https://images.unsplash.com/photo-1542528180-a1208c5169a5?q=80&w=1200&auto=format&fit=crop" alt="Steinofen Pizza">
+      <div>
+        <div class="eyebrow" data-de="Unsere Geschichte" data-en="Our story">Unsere Geschichte</div>
+        <h2 data-de="Zwei Brüder, ein Steinofen, eine Leidenschaft" data-en="Two brothers, one stone oven, one passion">Zwei Brüder, ein Steinofen, eine Leidenschaft</h2>
+        <p data-de="Seit über 30 Jahren führen wir die Pizzeria Lupo mitten in der Düsseldorfer Altstadt — als Familie, mit Herz und nach original italienischer Tradition." data-en="For over 30 years we have run Pizzeria Lupo in the heart of Düsseldorf's old town — as a family, with heart and true Italian tradition.">Seit über 30 Jahren führen wir die Pizzeria Lupo mitten in der Düsseldorfer Altstadt — als Familie, mit Herz und nach original italienischer Tradition.</p>
+        <p data-de="Unsere Pizza kommt knusprig aus dem Steinofen, unsere Pasta ist hausgemacht — frische Zutaten, ehrlicher Geschmack." data-en="Our pizza comes crispy from the stone oven, our pasta is homemade — fresh ingredients, honest flavour.">Unsere Pizza kommt knusprig aus dem Steinofen, unsere Pasta ist hausgemacht — frische Zutaten, ehrlicher Geschmack.</p>
+        <div class="badges">
+          <span class="badge" data-de="🔥 Echter Steinofen" data-en="🔥 Real stone oven">🔥 Echter Steinofen</span>
+          <span class="badge" data-de="🍝 Hausgemachte Pasta" data-en="🍝 Homemade pasta">🍝 Hausgemachte Pasta</span>
+          <span class="badge" data-de="👨‍👩‍👦 Familienbetrieb" data-en="👨‍👩‍👦 Family-run">👨‍👩‍👦 Familienbetrieb</span>
+          <span class="badge" data-de="📍 Mitten in der Altstadt" data-en="📍 Heart of the old town">📍 Mitten in der Altstadt</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow" data-de="Digitale Speisekarte" data-en="Digital menu">Digitale Speisekarte</div>
+      <h2 data-de="Unsere Spezialitäten" data-en="Our specialities">Unsere Spezialitäten</h2>
+      <p data-de="Wähle deine Gerichte und sende die Bestellung mit einem Tipp per WhatsApp." data-en="Pick your dishes and send your order with one tap via WhatsApp.">Wähle deine Gerichte und sende die Bestellung mit einem Tipp per WhatsApp.</p>
+    </div>
+    <div class="m-cat" data-de="🍕 Pizza dal forno a legna" data-en="🍕 Stone-oven pizza">🍕 Pizza dal forno a legna</div>
+    <div class="m-grid">
+      <div class="m-item"><img class="m-thumb" loading="lazy" src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=200&auto=format&fit=crop" alt="Margherita"><div class="m-main"><span class="nm">Pizza Margherita</span><span class="ds">Pomodoro, Mozzarella, Basilikum</span></div><span class="pr">€8,50</span></div>
+      <div class="m-item"><img class="m-thumb" loading="lazy" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=200&auto=format&fit=crop" alt="Diavola"><div class="m-main"><span class="nm">Pizza Diavola</span><span class="ds">Scharfe Salami, Peperoni</span></div><span class="pr">€11,50</span></div>
+      <div class="m-item"><img class="m-thumb" loading="lazy" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=200&auto=format&fit=crop" alt="Lupo Speziale"><div class="m-main"><span class="nm">Pizza Lupo Speziale <span class="tag" data-de="SPEZIAL" data-en="SIGNATURE">SPEZIAL</span></span><span class="ds" data-de="Unsere Hausspezialität" data-en="Our house special">Unsere Hausspezialität</span></div><span class="pr">€13,90</span></div>
+      <div class="m-item"><img class="m-thumb" loading="lazy" src="https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?q=80&w=200&auto=format&fit=crop" alt="Quattro Stagioni"><div class="m-main"><span class="nm">Quattro Stagioni</span><span class="ds">Schinken, Pilze, Artischocken, Oliven</span></div><span class="pr">€12,50</span></div>
+    </div>
+    <div class="m-cat" data-de="🍝 Pasta fatta in casa" data-en="🍝 Homemade pasta">🍝 Pasta fatta in casa</div>
+    <div class="m-grid">
+      <div class="m-item"><img class="m-thumb" loading="lazy" src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?q=80&w=200&auto=format&fit=crop" alt="Vongole"><div class="m-main"><span class="nm">Spaghetti alle Vongole</span><span class="ds">Venusmuscheln, Knoblauch, Weißwein</span></div><span class="pr">€14,50</span></div>
+      <div class="m-item"><img class="m-thumb" loading="lazy" src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=200&auto=format&fit=crop" alt="Tartufo"><div class="m-main"><span class="nm">Tagliatelle al Tartufo <span class="tag" data-de="BELIEBT" data-en="POPULAR">BELIEBT</span></span><span class="ds">Trüffel, Sahne, Parmesan</span></div><span class="pr">€15,90</span></div>
+      <div class="m-item"><img class="m-thumb" loading="lazy" src="https://images.unsplash.com/photo-1574894709920-11b28e7367e3?q=80&w=200&auto=format&fit=crop" alt="Lasagne"><div class="m-main"><span class="nm">Lasagne della Casa</span><span class="ds" data-de="Hausgemacht, im Steinofen überbacken" data-en="Homemade, oven-baked">Hausgemacht, im Steinofen überbacken</span></div><span class="pr">€12,90</span></div>
+      <div class="m-item"><img class="m-thumb" loading="lazy" src="https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?q=80&w=200&auto=format&fit=crop" alt="Bruschetta"><div class="m-main"><span class="nm">Bruschetta al Pomodoro</span><span class="ds" data-de="Antipasto · geröstetes Brot, Tomaten" data-en="Antipasto · toasted bread, tomatoes">Antipasto · geröstetes Brot, Tomaten</span></div><span class="pr">€6,50</span></div>
+    </div>
+    <div class="m-cat" data-de="🍰 Dolci" data-en="🍰 Desserts">🍰 Dolci</div>
+    <div class="m-grid">
+      <div class="m-item"><img class="m-thumb" loading="lazy" src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=200&auto=format&fit=crop" alt="Tiramisu"><div class="m-main"><span class="nm">Tiramisù della Casa</span><span class="ds" data-de="Hausgemacht" data-en="Homemade">Hausgemacht</span></div><span class="pr">€5,90</span></div>
+      <div class="m-item"><img class="m-thumb" loading="lazy" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?q=80&w=200&auto=format&fit=crop" alt="Panna Cotta"><div class="m-main"><span class="nm">Panna Cotta</span><span class="ds" data-de="Mit Fruchtsauce" data-en="With fruit sauce">Mit Fruchtsauce</span></div><span class="pr">€5,50</span></div>
+    </div>
+    <p class="m-note" data-de="Beispielpreise zur Demonstration — die vollständige Karte wird mit euren echten Preisen aktualisiert." data-en="Indicative demo prices — the full menu will be updated with your real prices.">Beispielpreise zur Demonstration — die vollständige Karte wird mit euren echten Preisen aktualisiert.</p>
+  </div>
+</section>
+
+<!-- OFFERS -->
+<section class="offers" id="angebote">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow" data-de="Aktuelle Angebote" data-en="Current offers">Aktuelle Angebote</div>
+      <h2 data-de="Angebote &amp; Aktionen" data-en="Offers &amp; deals">Angebote &amp; Aktionen</h2>
+    </div>
+    <div class="off-grid">
+      <div class="off"><div class="ic">💸</div><h3 data-de="Direkt-Rabatt" data-en="Direct discount">Direkt-Rabatt</h3><div class="pct">10%</div><p data-de="Rabatt bei Direktbestellung über die Website (statt Lieferdienst)." data-en="Off when ordering direct on the website (instead of a delivery app).">Rabatt bei Direktbestellung über die Website (statt Lieferdienst).</p></div>
+      <div class="off"><div class="ic">🍷</div><h3 data-de="Altstadt-Abend" data-en="Old-town evening">Altstadt-Abend</h3><div class="pct">2x1</div><p data-de="Dessert aufs Haus bei Tischreservierung am Wochenende." data-en="Dessert on the house with a weekend table reservation.">Dessert aufs Haus bei Tischreservierung am Wochenende.</p></div>
+      <div class="off"><div class="ic">🌙</div><h3 data-de="Spät-Küche" data-en="Late kitchen">Spät-Küche</h3><div class="pct">5:00</div><p data-de="Fr &amp; Sa bis spät in die Nacht — perfekt nach dem Altstadt-Bummel." data-en="Fri & Sat until late — perfect after a night in the old town.">Fr &amp; Sa bis spät in die Nacht — perfekt nach dem Altstadt-Bummel.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO REVIEWS -->
+<section class="vids">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow" style="color:var(--gold)" data-de="Video-Bewertungen" data-en="Video reviews">Video-Bewertungen</div>
+      <h2 data-de="Echte Gäste, echte Momente" data-en="Real guests, real moments">Echte Gäste, echte Momente</h2>
+      <p data-de="Kurze Clips für Instagram &amp; eure Webseite — perfekt zum Teilen." data-en="Short clips for Instagram & your website — perfect to share.">Kurze Clips für Instagram &amp; eure Webseite — perfekt zum Teilen.</p>
+    </div>
+    <div class="vid-grid">
+      <div class="vid-card"><video muted loop autoplay playsinline preload="metadata" poster="https://images.unsplash.com/photo-1542528180-a1208c5169a5?q=80&w=600&auto=format&fit=crop"><source src="https://assets.mixkit.co/videos/preview/mixkit-chef-spinning-a-pizza-dough-43273-large.mp4" type="video/mp4"></video><div class="vid-meta"><div class="who">Marco<small data-de="Gast" data-en="Guest">Gast</small></div><div class="st">★★★★★</div></div></div>
+      <div class="vid-card"><video muted loop autoplay playsinline preload="metadata" poster="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=600&auto=format&fit=crop"><source src="https://assets.mixkit.co/videos/preview/mixkit-pizza-with-pepperoni-and-cheese-on-a-table-43276-large.mp4" type="video/mp4"></video><div class="vid-meta"><div class="who">Julia<small data-de="Stammgast" data-en="Regular">Stammgast</small></div><div class="st">★★★★★</div></div></div>
+      <div class="vid-card"><video muted loop autoplay playsinline preload="metadata" poster="https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?q=80&w=600&auto=format&fit=crop"><source src="https://assets.mixkit.co/videos/preview/mixkit-pizza-rotating-in-a-restaurant-43271-large.mp4" type="video/mp4"></video><div class="vid-meta"><div class="who">Thomas<small>Local Guide</small></div><div class="st">★★★★★</div></div></div>
+    </div>
+    <p class="vid-note" data-de="Demo-Clips — hier erscheinen eure echten Kundenvideos &amp; Instagram-Reels." data-en="Demo clips — your real customer videos & Instagram reels appear here.">Demo-Clips — hier erscheinen eure echten Kundenvideos &amp; Instagram-Reels.</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow" data-de="Galerie" data-en="Gallery">Galerie</div>
+      <h2 data-de="Aus dem Steinofen" data-en="From the stone oven">Aus dem Steinofen</h2>
+    </div>
+    <div class="gal">
+      <img class="tall" src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?q=80&w=900&auto=format&fit=crop" alt="Steinofen">
+      <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=900&auto=format&fit=crop" alt="Margherita">
+      <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=900&auto=format&fit=crop" alt="Pasta">
+      <img src="https://images.unsplash.com/photo-1542528180-a1208c5169a5?q=80&w=900&auto=format&fit=crop" alt="Pizza">
+      <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=900&auto=format&fit=crop" alt="Tiramisu">
+      <img class="tall" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=900&auto=format&fit=crop" alt="Pizza slices">
+      <img src="https://images.unsplash.com/photo-1574894709920-11b28e7367e3?q=80&w=900&auto=format&fit=crop" alt="Lasagne">
+    </div>
+  </div>
+</section>
+
+<!-- RESERVE + CONTACT -->
+<section class="reserve" id="reservieren">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow" style="color:var(--gold)" data-de="Reservieren &amp; Kontakt" data-en="Reserve &amp; contact">Reservieren &amp; Kontakt</div>
+      <h2 data-de="Tisch reservieren" data-en="Reserve a table">Tisch reservieren</h2>
+    </div>
+    <div class="g">
+      <div>
+        <h3 style="font-size:28px;margin-bottom:6px" data-de="Tisch anfragen" data-en="Request a table">Tisch anfragen</h3>
+        <p data-de="Wir bestätigen deine Reservierung per WhatsApp." data-en="We confirm your reservation via WhatsApp.">Wir bestätigen deine Reservierung per WhatsApp.</p>
+        <form onsubmit="return reserve(event)">
+          <div class="field"><label data-de="Name" data-en="Name">Name</label><input required type="text" id="rn"></div>
+          <div class="field"><label data-de="Personen" data-en="Guests">Personen</label><select id="rp"><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></div>
+          <div class="field"><label data-de="Datum &amp; Uhrzeit" data-en="Date &amp; time">Datum &amp; Uhrzeit</label><input type="text" id="rt" placeholder="z.B. Sa 20:00"></div>
+          <button class="btn btn-wa" style="width:100%" type="submit" data-de="✆ Reservierung per WhatsApp senden" data-en="✆ Send reservation via WhatsApp">✆ Reservierung per WhatsApp senden</button>
+        </form>
+        <p id="rmsg" style="display:none;margin-top:12px;color:#cfeccf;font-weight:600;text-align:center"></p>
+      </div>
+      <div>
+        <div class="info-row"><div class="ic">📍</div><div><b data-de="Adresse" data-en="Address">Adresse</b><span>Bolkerstraße 52, 40213 Düsseldorf (Altstadt)</span></div></div>
+        <div class="info-row"><div class="ic">📞</div><div><b data-de="Telefon" data-en="Phone">Telefon</b><span>+49 211 131535</span></div></div>
+        <h3 style="font-size:24px;margin:18px 0 8px;color:#fff" data-de="Öffnungszeiten" data-en="Opening hours">Öffnungszeiten</h3>
+        <div class="hours-row"><span data-de="Mo – Do" data-en="Mon – Thu">Mo – Do</span><span>11:00 – 01:00</span></div>
+        <div class="hours-row"><span data-de="Fr – Sa" data-en="Fri – Sat">Fr – Sa</span><span>11:00 – 05:00</span></div>
+        <div class="hours-row"><span data-de="So" data-en="Sun">So</span><span>11:00 – 01:00</span></div>
+        <div class="map-embed"><iframe loading="lazy" allowfullscreen src="https://www.google.com/maps?q=Pizzeria+Lupo+Bolkerstra%C3%9Fe+52+D%C3%BCsseldorf&output=embed"></iframe></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow" data-de="Bewertungen" data-en="Reviews">Bewertungen</div>
+      <h2 data-de="Das sagen unsere Gäste" data-en="What our guests say">Das sagen unsere Gäste</h2>
+    </div>
+    <div class="tst-grid">
+      <div class="tst"><div class="q">“</div><p data-de="Die beste Steinofen-Pizza in der Altstadt — knusprig, frisch und mit Liebe gemacht. Ein echtes Stück Italien." data-en="The best stone-oven pizza in the old town — crispy, fresh and made with love. A real piece of Italy.">Die beste Steinofen-Pizza in der Altstadt — knusprig, frisch und mit Liebe gemacht. Ein echtes Stück Italien.</p><div class="who" data-de="Google-Bewertung" data-en="Google review">Google-Bewertung</div></div>
+      <div class="tst"><div class="q">“</div><p data-de="Familiäre Atmosphäre, herzlicher Service und hausgemachte Pasta wie in Italien. Seit Jahren mein Lieblingsitaliener." data-en="Warm family atmosphere, friendly service and homemade pasta like in Italy. My favourite Italian for years.">Familiäre Atmosphäre, herzlicher Service und hausgemachte Pasta wie in Italien. Seit Jahren mein Lieblingsitaliener.</p><div class="who">Local Guide</div></div>
+      <div class="tst"><div class="q">“</div><p data-de="Perfekter Ort nach einem Abend in der Altstadt — schnell, lecker und super freundlich." data-en="Perfect spot after a night in the old town — fast, tasty and super friendly.">Perfekter Ort nach einem Abend in der Altstadt — schnell, lecker und super freundlich.</p><div class="who" data-de="Google-Bewertung" data-en="Google review">Google-Bewertung</div></div>
+    </div>
+  </div>
+</section>
+
+<footer id="kontakt">
+  <div class="wrap">
+    <div class="logo">Pizzeria <span style="color:var(--gold)">Lupo</span></div>
+    <p data-de="Trattoria &amp; Pizzeria · Bolkerstraße 52, 40213 Düsseldorf · Altstadt" data-en="Trattoria & Pizzeria · Bolkerstraße 52, 40213 Düsseldorf · Old Town">Trattoria &amp; Pizzeria · Bolkerstraße 52, 40213 Düsseldorf · Altstadt</p>
+    <p style="margin-top:8px"><a href="tel:+49211131535">+49 211 131535</a> · <a id="foot-wa" href="#">WhatsApp</a></p>
+    <div class="made">Modernes Redesign erstellt von <b>AI Solutions</b> (Ibrahim TK) · Webseiten &amp; Google-Optimierung · aisolutons@gmail.com</div>
+  </div>
+</footer>
+
+<a class="fab" id="fab" href="#" title="WhatsApp">💬</a>
+
+<div class="cartbar" id="cartbar">
+  <div class="in">
+    <div>
+      <div class="cart-sum"><span id="cartCount">0</span> <span data-de="Artikel" data-en="items">Artikel</span> · <b id="cartTotal">€0,00</b></div>
+      <div class="cart-list" id="cartList"></div>
+    </div>
+    <div class="cart-actions">
+      <button class="cart-clear" id="cartClear" data-de="Leeren" data-en="Clear">Leeren</button>
+      <a class="btn btn-wa" id="cartWa" href="#" data-de="🍕 Per WhatsApp bestellen" data-en="🍕 Order via WhatsApp">🍕 Per WhatsApp bestellen</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const WA="49211131535"; // shop number (owner to confirm WhatsApp mobile)
+  const waLink=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
+  document.getElementById('fab').href=waLink("Hallo Pizzeria Lupo, ich möchte gerne bestellen 🍕");
+  document.getElementById('foot-wa').href=waLink("Hallo Pizzeria Lupo 👋");
+
+  const cart={};
+  const eur=n=>"€"+n.toFixed(2).replace('.',',');
+  function renderCart(){
+    let count=0,total=0,parts=[],lines=[];
+    for(const k in cart){const it=cart[k]; if(it.q>0){count+=it.q; total+=it.q*it.price; parts.push(it.q+"× "+k); lines.push("- "+it.q+"× "+k+" ("+eur(it.q*it.price)+")");}}
+    cartCount.textContent=count; cartTotal.textContent=eur(total); cartList.textContent=parts.join(", ");
+    document.getElementById('cartbar').classList.toggle('show',count>0);
+    const fab=document.getElementById('fab'); if(fab) fab.style.bottom=count>0?'96px':'20px';
+    const msg="Hallo Pizzeria Lupo! 🍕 Ich möchte bestellen:\n"+lines.join("\n")+"\n\nGesamt: "+eur(total)+"\n\nName:\nAdresse (Lieferung) / Abholung:\nUhrzeit:";
+    document.getElementById('cartWa').href=waLink(msg);
+  }
+  document.querySelectorAll('.m-item').forEach(it=>{
+    const nm=it.querySelector('.nm'), pr=it.querySelector('.pr'); if(!nm||!pr) return;
+    const name=nm.textContent.replace(/SPEZIAL|SIGNATURE|BELIEBT|POPULAR/gi,'').trim();
+    const price=parseFloat(pr.textContent.replace(/[^0-9,]/g,'').replace(',','.'))||0;
+    const right=document.createElement('div'); right.className='m-right';
+    const btn=document.createElement('button'); btn.type='button'; btn.className='add-btn';
+    btn.setAttribute('data-de','+ Hinzufügen'); btn.setAttribute('data-en','+ Add'); btn.textContent='+ Hinzufügen';
+    pr.parentNode.insertBefore(right,pr); right.appendChild(pr); right.appendChild(btn);
+    btn.addEventListener('click',()=>{ cart[name]=cart[name]||{price:price,q:0}; cart[name].q++; renderCart(); });
+  });
+  document.getElementById('cartClear').addEventListener('click',()=>{ for(const k in cart) delete cart[k]; renderCart(); });
+
+  function reserve(e){
+    e.preventDefault();
+    const t="Hallo Pizzeria Lupo! Ich möchte einen Tisch reservieren:\nName: "+rn.value+"\nPersonen: "+rp.value+"\nDatum/Uhrzeit: "+(rt.value||'-');
+    const m=document.getElementById('rmsg'); m.style.display='block'; m.textContent='✓ Danke! WhatsApp wird geöffnet…';
+    setTimeout(()=>{location.href=waLink(t);},700); return false;
+  }
+
+  let en=false;
+  document.getElementById('langBtn').addEventListener('click',()=>{
+    en=!en;
+    document.documentElement.lang=en?'en':'de';
+    document.getElementById('langBtn').textContent=en?'DE':'EN';
+    document.querySelectorAll('[data-de]').forEach(el=>{const v=en?el.dataset.en:el.dataset.de; if(v)el.innerHTML=v;});
+  });
+</script>
+</body>
+</html>
